@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up drinking water disinfection CT values and inspect the EPA tables behind them.">
+  <meta name="theme-color" content="#101419">
+  <meta property="og:title" content="Docs · CT Calc">
+  <meta property="og:description" content="Look up drinking water disinfection CT values and inspect the EPA tables behind them.">
+  <meta property="og:image" content="https://www.ctcalc.com/assets/chlorine.png">
+  <title>Docs · CT Calc</title>
+  <link rel="canonical" href="https://www.ctcalc.com/docs/">
+  <link rel="icon" href="../assets/ct-calc.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="CT Calc home"><img src="../assets/ct-calc.svg" width="31" height="31" alt="">CT Calc</a>
+      <nav class="navigation" aria-label="Main navigation"><a href="../start/">Quickstart</a><a href="../docs/" aria-current="page">Docs</a><a href="https://github.com/nicodes/ctcalc">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="docs-layout wrap">
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <details open><summary>Coverage</summary><div class="on-page-subsections" role="group" aria-label="Coverage topics"><a href="#coverage">Disinfectants and organisms</a>
+<a href="#limits">Supported input ranges</a></div></details>
+      <details open><summary>Results</summary><div class="on-page-subsections" role="group" aria-label="Results topics"><a href="#results">Rounded, interpolated and regression values</a>
+<a href="#ozone">Example with fewer inputs</a></div></details>
+      <details open><summary>Command line</summary><div class="on-page-subsections" role="group" aria-label="Command line topics"><a href="#cli">Calculate a reading</a>
+<a href="#cli-json">Use the result in a script</a></div></details>
+      <details open><summary>EPA tables</summary><div class="on-page-subsections" role="group" aria-label="EPA tables topics"><a href="#reference">Find the source grid</a>
+<a href="#source">Read the manual</a></div></details>
+    </nav>
+  </aside>
+  <article class="article">
+    <h1 class="visually-hidden">Docs</h1>
+<section>
+  <h2 id="coverage">Coverage</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="pairs">Disinfectants and organisms</h3>
+<p>The calculator covers free chlorine, chlorine dioxide, chloramine and ozone against Giardia and viruses. Giardia has published levels from 0.5 to 3 logs in half-log steps. For viruses, choose 2, 3 or 4 logs.</p>
+</section>
+<section>
+  <h3 id="limits">Supported input ranges</h3>
+<p>Temperature must be above 0 °C and at most 25 °C. For Free chlorine and Giardia, pH ranges from 6 to 9 and residual must be above 0 mg/L and at most 3 mg/L. When a required value is missing or outside the range, the app clears the previous result.</p>
+</section>
+</div>
+</section>
+<section>
+  <h2 id="results">Results</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="methods">Rounded, interpolated and regression values</h3>
+<p>The main result takes the highest reading among the enclosing table points for the selected log level. A condition that matches a grid point uses that coordinate directly. At the edge of the grid the lookup stays within the tabulated values. Interpolation uses temperature for most tables. The Free chlorine and Giardia table also interpolates across residual and pH.</p><p>The regression calculation for the Free chlorine and Giardia combination is shown separately. All displayed CT values use mg·min/L, the product of concentration and time.</p><figure class="diagram"><figcaption>How CT Calc computes the value</figcaption><ol class="flow"><li><strong>Select</strong><span>Organism and disinfectant</span></li><li class="focus-node"><strong>Validate</strong><span>Check the published range</span></li><li><strong>Read</strong><span>Use the matching EPA table</span></li><li><strong>Compare</strong><span>Rounded and interpolated CT</span></li></ol></figure>
+</section>
+<section>
+  <h3 id="ozone">Example with fewer inputs</h3>
+<p>Choose Ozone and Viruses, then enter 10 °C. The form uses the virus log choices, and the residual and pH controls disappear. The result shows the rounded and interpolated readings.</p><figure class="output"><img src="../assets/ozone.png" width="820" height="810" alt="Ozone and Viruses selected in CT Calc, with temperature as the only measured input" loading="lazy"></figure>
+</section>
+</div>
+</section>
+<section>
+  <h2 id="cli">Command line</h2>
+  <div class="docs-sections">
+    <section>
+      <h3 id="cli-calculate">Calculate a reading</h3>
+      <p>Pass the disinfectant, organism, temperature in °C, and desired log reduction. Free chlorine and Giardia also require a residual in mg/L and a pH. Read the units and optional comparison methods from the returned result.</p>
+      <div class="listing"><div class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>ctcalc calculate --disinfectant free_chlorine --pathogen giardia --temperature 10 --log 3 --residual 1 --ph 7</code><button type="button" class="copy" data-copy aria-label="Copy calculation command" title="Copy command" hidden></button></div><pre tabindex="0">Rounded CT       112 mg·min/L
+Interpolated CT  112 mg·min/L
+Regression CT    115.776 mg·min/L</pre></div>
+    </section>
+    <section>
+      <h3 id="cli-json">Use the result in a script</h3>
+      <p>Add <code>--json</code> to get the versioned API response on standard output. An invalid input or API failure returns a nonzero exit status. <code>ctcalc options</code> shows the inactivation levels and which combinations need residual and pH.</p>
+      <div class="listing"><div class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>ctcalc --json calculate --disinfectant ozone --pathogen virus --temperature 10 --log 3</code><button type="button" class="copy" data-copy aria-label="Copy JSON calculation command" title="Copy command" hidden></button></div></div>
+    </section>
+  </div>
+</section>
+<section>
+  <h2 id="reference">EPA tables</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="browse">Find the source grid</h3>
+<p>In the calculator’s EPA tables view, choose the same disinfectant and organism as in your calculation. For Free chlorine and Giardia, pick the published temperature and log level to see residual as rows and pH as columns. Other tables display temperature by log level.</p><figure class="output"><img src="../assets/tables.png" width="820" height="810" alt="CT Calc’s EPA tables view with filters for disinfectant, organism, temperature and inactivation level" loading="lazy"></figure>
+</section>
+<section>
+  <h3 id="source">Read the manual</h3>
+<p>The tables come from the EPA’s August 1999 <a href="https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=20002249.TXT">Disinfection Profiling and Benchmarking Guidance Manual, EPA 815-R-99-013</a>. For regulatory use, verify the calculation and applicable requirements with your drinking water authority.</p>
+</section>
+</div>
+</section>
+
+  </article>
+</div>
+  </main>
+</body>
+</html>

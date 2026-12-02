@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up drinking water disinfection CT values and inspect the EPA tables behind them.">
+  <meta name="theme-color" content="#101419">
+  <meta property="og:title" content="Quickstart · CT Calc">
+  <meta property="og:description" content="Look up drinking water disinfection CT values and inspect the EPA tables behind them.">
+  <meta property="og:image" content="https://www.ctcalc.com/assets/chlorine.png">
+  <title>Quickstart · CT Calc</title>
+  <link rel="canonical" href="https://www.ctcalc.com/start/">
+  <link rel="icon" href="../assets/ct-calc.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="CT Calc home"><img src="../assets/ct-calc.svg" width="31" height="31" alt="">CT Calc</a>
+      <nav class="navigation" aria-label="Main navigation"><a href="../start/" aria-current="page">Quickstart</a><a href="../docs/">Docs</a><a href="https://github.com/nicodes/ctcalc">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="docs-layout wrap">
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <a href="#open">Open the calculator</a>
+      <a href="#inputs">Choose a table and enter conditions</a>
+      <a href="#read">Read the three methods</a>
+      <a href="#terminal">Use CT Calc from a terminal</a>
+    </nav>
+  </aside>
+  <article class="article">
+    <h1 class="visually-hidden">Quickstart</h1>
+<section>
+  <h2 id="open">Open the calculator</h2>
+<p>Use CT Calc to look up a CT value for a disinfectant and an inactivation target. No account is required.</p><p class="actions"><a class="button primary" href="https://app.ctcalc.com/">Open CT Calc</a></p>
+</section>
+<section>
+  <h2 id="inputs">Choose a table and enter conditions</h2>
+<p>Select a disinfectant, Giardia or Viruses, and a listed log reduction. Enter temperature in °C. If you select Free chlorine and Giardia, also enter the residual in mg/L and the pH.</p><p>To explore the form with sample data, try Free chlorine and Giardia, 0.5 log, 10 °C, 1 mg/L and pH 7. The result appears as soon as the required inputs are valid.</p><figure class="output"><img src="../assets/chlorine.png" width="820" height="810" alt="CT Calc showing a Free chlorine and Giardia example with a rounded result, interpolation and regression comparison" loading="lazy"></figure>
+</section>
+<section>
+  <h2 id="read">Read the three methods</h2>
+<p>The large number is the rounded reading from the published table, in mg·min/L. The interpolated reading uses surrounding table entries. For Free chlorine and Giardia, the app also shows the manual’s regression calculation for comparison.</p><p>Open <a href="https://app.ctcalc.com/tables">EPA tables</a> in the app to inspect the values behind the result.</p>
+</section>
+<section>
+  <h2 id="terminal">Use CT Calc from a terminal</h2>
+  <p>Download an archive for your platform from <a href="https://github.com/nicodes/ctcalc/releases">GitHub Releases</a>, then put the extracted <code>ctcalc</code> executable on your PATH. The CLI sends calculations to CT Calc over HTTPS. No account or API key is required.</p>
+  <div class="listing"><div class="command-bar"><span class="terminal-prompt" aria-hidden="true">$</span><code>ctcalc options</code><button type="button" class="copy" data-copy aria-label="Copy options command" title="Copy command" hidden></button></div></div>
+  <p><a href="../docs/#cli-calculate">Run a calculation from the terminal</a> or add <code>--json</code> for scripting.</p>
+</section>
+
+  </article>
+</div>
+  </main>
+</body>
+</html>
