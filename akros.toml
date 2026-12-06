@@ -1,0 +1,10 @@
+version = 1
+stack = "rust-cli"
+
+[merge]
+mode = "review"
+max_group_size = 10
+validate_stale = true
+required_checks = ["Validate"]
+sensitive = []
+managed = []
