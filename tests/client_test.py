@@ -9,7 +9,7 @@ import threading
 import unittest
 
 
-BINARY = Path(os.environ.get('COOKBOOK_CLI_BINARY', 'target/debug/ctcalc' + ('.exe' if os.name == 'nt' else ''))).resolve()
+BINARY = Path(os.environ.get('AKROS_TEST_BINARY', 'target/debug/ctcalc' + ('.exe' if os.name == 'nt' else ''))).resolve()
 SAMPLE = ('calculate', '--disinfectant', 'free_chlorine', '--pathogen', 'giardia', '--temperature', '10',
           '--log', '3', '--residual', '1', '--ph', '7')
 READING = {'v': 1, 'ok': True, 'result': {'rounded': 112, 'interpolated': 112, 'formula': 115.775768, 'unit': 'mg·min/L'}}
