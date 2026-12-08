@@ -3,6 +3,7 @@ stack = "rust-cli"
 
 [merge]
 mode = "review"
+akros = "auto"
 max_group_size = 10
 validate_stale = true
 required_checks = ["Validate"]
