@@ -6,6 +6,13 @@ mode = "review"
 akros = "auto"
 max_group_size = 10
 validate_stale = true
-required_checks = ["Validate"]
+required_checks = [
+    "Test",
+    "Build and test (Linux-x86_64)",
+    "Build and test (Linux-arm64)",
+    "Build and test (Darwin-x86_64)",
+    "Build and test (Darwin-arm64)",
+    "Build and test (Windows-x86_64)",
+]
 sensitive = []
 managed = []
