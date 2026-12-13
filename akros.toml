@@ -16,3 +16,8 @@ required_checks = [
 ]
 sensitive = []
 managed = []
+
+[project]
+name = "CTCalc"
+kind = "product"
+component = "ctcalc"
