@@ -188,7 +188,6 @@ fn request<T: DeserializeOwned>(
 }
 
 fn run(cli: Cli) -> Result<ExitCode, Box<dyn Error>> {
-    let _ = rustls::crypto::ring::default_provider().install_default();
     let client = Client::builder()
         .user_agent("ctcalc-cli")
         .connect_timeout(Duration::from_secs(5))
