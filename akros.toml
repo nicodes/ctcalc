@@ -24,3 +24,6 @@ managed = []
 name = "CTCalc"
 kind = "product"
 component = "ctcalc"
+
+[workflows]
+ci = "rust-cli-native"
