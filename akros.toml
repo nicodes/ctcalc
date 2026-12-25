@@ -26,4 +26,5 @@ kind = "product"
 component = "ctcalc"
 
 [workflows]
+merge = "ci"
 ci = "rust-cli-native"
